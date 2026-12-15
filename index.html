@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KŌR — Specialty Coffee Roasters</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318201D'/%3E%3Crect x='22' y='15' width='20' height='3' fill='%23C99A5B'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23F3F0EA' font-family='Arial,sans-serif' font-weight='700' font-size='22'%3EKOR%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="KŌR Coffee Roasters. Full-cycle specialty coffee roastery since 2019. Single-origin beans, drip bags, drinks and bakery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER (Idealist-inspired: left #004235 logo tile, sticky white bar) ============ -->
+  <header class="header">
+    <div class="wrap header__inner">
+      <a href="#/" class="logo-tile" aria-label="KŌR — home">
+        <span class="logo-tile__mark">K<span class="mac">O</span>R</span>
+        <span class="logo-tile__sub">ROASTERS</span>
+      </a>
+      <nav class="nav" aria-label="Catalog">
+        <a href="#/coffee" data-route="coffee">Coffee</a>
+        <a href="#/drips" data-route="drips">Drips</a>
+        <a href="#/drinks" data-route="drinks">Drinks</a>
+        <a href="#/food" data-route="food">Food</a>
+        <button type="button" class="nav__more" data-toggle-more aria-expanded="false" aria-controls="more-menu">More <span class="nav__chev" aria-hidden="true">▾</span></button>
+      </nav>
+      <div class="header__actions">
+        <button class="hbtn" type="button" data-open-search aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <a class="hbtn" href="#/saved" data-route="saved" aria-label="Saved items">
+          <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h9v11.5L8 11l-4.5 3V2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span class="hbtn__count" data-saved-count hidden>0</span>
+        </a>
+        <button class="bag-fab" type="button" data-open-bag aria-label="Open bag">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 6h10l1 10H3L4 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="bag-fab__badge" data-bag-count>0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-width More dropdown (Idealist-style 4-column dark panel) -->
+    <div class="more-menu" id="more-menu" data-more-menu hidden>
+      <div class="wrap more-menu__grid">
+        <div class="more-menu__col">
+          <a href="#/story" data-route="story">Our Story</a>
+          <a href="#/info/contacts" data-route="info/contacts">Contacts</a>
+          <a href="#/info/returns" data-route="info/returns">Returns &amp; Exchanges</a>
+        </div>
+        <div class="more-menu__col">
+          <a href="#/info/shipping" data-route="info/shipping">Shipping &amp; Payment</a>
+          <a href="#/info/faq" data-route="info/faq">FAQ</a>
+        </div>
+        <div class="more-menu__col">
+          <a href="#/guides" data-route="guides">Brewing Guides</a>
+          <a href="#/info/promo" data-route="info/promo">Promo Code Terms</a>
+          <a href="#/saved" data-route="saved">Saved Items</a>
+        </div>
+        <div class="more-menu__col">
+          <a href="#/info/privacy" data-route="info/privacy">Privacy Policy</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search" data-search hidden>
+      <div class="wrap">
+        <label class="search__field">
+          <span class="label label--muted">Search</span>
+          <input type="search" placeholder="Ethiopia, drip box, matcha, croissant…" autocomplete="off" data-search-input />
+          <button type="button" class="label link" data-close-search>Close ✕</button>
+        </label>
+        <div class="search__results" data-search-results></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <!-- ============ NEWSLETTER (Idealist #F3F6F4 centered band) ============ -->
+  <section class="nl-band">
+    <div class="wrap nl-band__inner">
+      <h2 class="section-title">Stay in the loop</h2>
+      <p class="nl-band__sub">New single-origin harvests, seasonal drip boxes and 10% off your first order with code <strong>KOR10</strong>.</p>
+      <form class="nl-form" data-nl-form novalidate>
+        <input type="email" name="email" required autocomplete="email" placeholder="Enter your email" aria-label="Email address" />
+        <button class="nl-form__btn" type="submit" aria-label="Subscribe">›</button>
+      </form>
+      <p class="nl-band__msg label" data-nl-msg hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER (Idealist full-width #004235 deep forest green) ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__col footer__brand">
+          <a href="#/" class="footer__logo"><span>K<span class="mac">O</span>R</span> <span class="footer__sub">ROASTERS</span></a>
+          <p>Full-cycle specialty coffee roastery. Roasted weekly in small batches and shipped fresh across Europe.</p>
+        </div>
+        <div class="footer__col">
+          <span class="footer__heading">Catalog</span>
+          <a href="#/coffee" class="footer__link">Coffee</a>
+          <a href="#/drips" class="footer__link">Drips</a>
+          <a href="#/drinks" class="footer__link">Drinks</a>
+          <a href="#/food" class="footer__link">Food</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__heading">Company</span>
+          <a href="#/story" class="footer__link">Our Story</a>
+          <a href="#/guides" class="footer__link">Brewing Guides</a>
+          <a href="#/info/faq" class="footer__link">FAQ</a>
+          <a href="#/info/shipping" class="footer__link">Shipping &amp; Payment</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__heading">Support</span>
+          <a href="mailto:shop@kor.coffee" class="footer__link">shop@kor.coffee</a>
+          <a href="#/info/returns" class="footer__link">Returns &amp; Exchanges</a>
+          <a href="#/info/privacy" class="footer__link">Privacy Policy</a>
+          <span class="footer__meta">Mon–Fri · 09:00—18:00</span>
+        </div>
+      </div>
+
+      <div class="footer__base label">
+        <span>© 2026 KŌR Coffee Roasters. All rights reserved.</span>
+        <a href="#/" class="footer__link" data-top>Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ QUICK VIEW ============ -->
+  <div class="modal" data-qv role="dialog" aria-modal="true" aria-label="Product" aria-hidden="true">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <span class="label label--muted" data-qv-crumb>Quick view</span>
+        <button class="link label" type="button" data-close>Close ✕</button>
+      </div>
+      <div class="qv" data-qv-body></div>
+    </div>
+  </div>
+
+  <!-- ============ BAG DRAWER ============ -->
+  <div class="scrim" data-scrim hidden></div>
+
+  <aside class="drawer" data-bag aria-label="Bag" aria-hidden="true">
+    <div class="drawer__head">
+      <span class="drawer__title">Bag (<span data-bag-count>0</span>)</span>
+      <button class="link label" type="button" data-close>Close ✕</button>
+    </div>
+    <div class="drawer__ship" data-ship-bar hidden>
+      <div class="drawer__ship-head">
+        <span class="label" data-ship-text></span>
+        <span class="label label--muted" data-ship-pct></span>
+      </div>
+      <div class="ship-track"><div class="ship-fill" data-ship-fill></div></div>
+    </div>
+    <div class="drawer__body" data-bag-list></div>
+    <div class="drawer__foot" data-bag-foot>
+      <form class="promo" data-promo-form>
+        <input type="text" name="code" placeholder="Promo code (e.g. KOR10)" autocomplete="off" aria-label="Promo code" data-promo-input />
+        <button class="btn btn--line btn--sm" type="submit">Apply</button>
+      </form>
+      <div class="promo-applied" data-promo-applied hidden>
+        <span class="label">Code <strong data-promo-label></strong> applied</span>
+        <button type="button" class="link label label--muted" data-promo-clear>Remove</button>
+      </div>
+      <p class="promo-err label" data-promo-err hidden></p>
+      <div class="drawer__totals">
+        <div class="drawer__row">
+          <span class="label label--muted">Subtotal</span>
+          <span class="price" data-subtotal>€0.00</span>
+        </div>
+        <div class="drawer__row" data-discount-row hidden>
+          <span class="label label--green">Discount (<span data-discount-code></span>)</span>
+          <span class="price label--green" data-discount-val>−€0.00</span>
+        </div>
+        <div class="drawer__row drawer__row--total" data-total-row hidden>
+          <span class="label">Total</span>
+          <span class="price" data-bag-total>€0.00</span>
+        </div>
+      </div>
+      <p class="label label--muted" data-bag-note>Shipping €5.90 · Free over €60</p>
+      <button class="btn btn--primary btn--block" type="button" data-to-checkout disabled>Proceed to checkout ›</button>
+    </div>
+
+    <!-- Step 2: Shipping & Delivery form inside Bag drawer -->
+    <form class="drawer__checkout" data-checkout-form hidden novalidate>
+      <button type="button" class="link label label--muted" data-back-to-bag>← Back to bag</button>
+      <h3 class="h3">Delivery details</h3>
+
+      <div class="co-fields">
+        <label class="co-field">
+          <span class="label label--muted">Full name</span>
+          <input type="text" name="name" autocomplete="name" required placeholder="Alex Morgan" />
+        </label>
+        <label class="co-field">
+          <span class="label label--muted">Email</span>
+          <input type="email" name="email" autocomplete="email" required placeholder="you@domain.com" />
+        </label>
+        <label class="co-field">
+          <span class="label label--muted">Shipping address</span>
+          <input type="text" name="address" autocomplete="street-address" required placeholder="Street, house, city" />
+        </label>
+
+        <div class="co-field">
+          <span class="label label--muted">Delivery</span>
+          <div class="co-radios" data-delivery-opts>
+            <label class="co-radio">
+              <input type="radio" name="delivery" value="standard" checked />
+              <span><strong>Standard (2–3 days)</strong><small class="label label--muted" data-std-price>€5.90</small></span>
+            </label>
+            <label class="co-radio">
+              <input type="radio" name="delivery" value="express" />
+              <span><strong>Express (24 h)</strong><small class="label label--muted">€9.90</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="co-field">
+          <span class="label label--muted">Payment</span>
+          <div class="opt__row">
+            <button type="button" class="seg is-active" data-pay="Card">Card</button>
+            <button type="button" class="seg" data-pay="Apple Pay">Apple Pay</button>
+            <button type="button" class="seg" data-pay="iDEAL">iDEAL</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="promo-err label" data-co-err hidden>Please complete all shipping fields.</p>
+
+      <div class="co-summary">
+        <div class="drawer__row"><span class="label label--muted">Subtotal</span><span class="price" data-co-sub>€0.00</span></div>
+        <div class="drawer__row" data-co-disc-row hidden><span class="label label--green">Discount</span><span class="price label--green" data-co-disc>−€0.00</span></div>
+        <div class="drawer__row"><span class="label label--muted">Shipping</span><span class="price" data-co-ship>€5.90</span></div>
+        <div class="drawer__row drawer__row--total"><span class="label">Total</span><span class="price" data-co-total>€0.00</span></div>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit">Place order ›</button>
+    </form>
+
+    <div class="drawer__confirm" data-order-confirm hidden>
+      <span class="pill-lime">Order placed</span>
+      <h3 class="h3">Thank you.</h3>
+      <dl class="confirm__table" data-order-table></dl>
+      <p class="label label--muted">Ships within 48 h · Confirmation sent by email</p>
+      <button class="btn btn--line btn--block" type="button" data-order-back>Continue shopping</button>
+    </div>
+  </aside>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" data-toast role="status" aria-live="polite" hidden>
+    <span data-toast-text></span>
+    <button type="button" class="link label" data-open-bag>View bag ›</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
